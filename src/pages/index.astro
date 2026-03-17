@@ -1,17 +1,13 @@
 ---
+import * as Client from 'hello_world';
 
+const contract = new Client.Client({
+  ...Client.networks.testnet,
+  rpcUrl: 'https://soroban-testnet.stellar.org:443'
+});
+
+const { result } = await contract.hello({ to: "Aniket" });
+const greeting = result.join(" ");
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<h1>{greeting}</h1>
